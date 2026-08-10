@@ -1,0 +1,2138 @@
+import pandas as pd
+import numpy as np
+
+# Load the datasets
+customers = pd.read_csv("Capstone Customers.csv")
+orders = pd.read_csv("Capstone Orders.csv")
+
+# Check the data
+print("Customers:")
+print(customers.head())
+
+print("\nOrders:")
+print(orders.head())
+
+# Merge the datasets on "Customer ID"
+df = pd.merge(customers, orders, on="CustomerID")
+
+print("\nMerged Data:")
+print(df.head())
+
+# Merge Customers and Orders
+df = pd.merge(customers, orders, on="CustomerID")
+
+
+
+
+print("\nMerged Data:")
+print(df.head())
+
+print("\nShape of merged data:")
+print(df.shape)
+
+# ============================================================
+# PART A - SALES STATISTICS
+# ============================================================
+
+sales = df["Sales"].dropna()  # Drop NaN values in Sales column
+
+print("\n========== PART A - SALES ==========")
+
+
+# Calculate mean, median, and mode
+# Remove missing Sales values
+sales = df["Sales"].dropna()
+
+
+# Mean by logic
+sales_mean_logic = sum(sales) / len(sales)
+print("Mean by logic:", sales_mean_logic)
+
+# Verify mean using Pandas
+sales_mean_pandas = sales.mean()
+print("Mean using Pandas:", sales_mean_pandas)
+
+# Median by logic
+sorted_sales = sorted(sales)
+
+n = len(sorted_sales)
+
+if n % 2 == 1:
+    sales_median_logic = sorted_sales[n // 2]
+else:
+    middle1 = sorted_sales[n // 2 - 1]
+    middle2 = sorted_sales[n // 2]
+    sales_median_logic = (middle1 + middle2) / 2
+
+print("Median by logic:", sales_median_logic)
+
+# Verify median using Pandas
+sales_median_pandas = sales.median()
+print("Median using Pandas:", sales_median_pandas)
+
+# Mode by logic
+sales_counts = {}
+
+for value in sales:
+    if value in sales_counts:
+        sales_counts[value] += 1
+    else:
+        sales_counts[value] = 1
+
+max_count = max(sales_counts.values())
+
+mode_logic = [
+    value for value, count in sales_counts.items()
+    if count == max_count
+]
+
+print("Mode by logic:", mode_logic)
+
+# Verify mode using Pandas
+print("Mode using Pandas:", sales.mode().tolist())
+
+# Mode by logic
+sales_counts = {}
+
+for value in sales:
+    if value in sales_counts:
+        sales_counts[value] += 1
+    else:
+        sales_counts[value] = 1
+
+max_count = max(sales_counts.values())
+
+mode_logic = [
+    value for value, count in sales_counts.items()
+    if count == max_count
+]
+
+print("Mode by logic:", mode_logic)
+
+# Verify mode using Pandas
+print("Mode using Pandas:", sales.mode().tolist())
+
+# Mode by logic
+sales_counts = {}
+
+for value in sales:
+    if value in sales_counts:
+        sales_counts[value] += 1
+    else:
+        sales_counts[value] = 1
+
+max_count = max(sales_counts.values())
+
+mode_logic = [
+    value for value, count in sales_counts.items()
+    if count == max_count
+]
+
+print("Mode by logic:", mode_logic)
+
+# Verify mode using Pandas
+print("Mode using Pandas:", sales.mode().tolist())
+
+
+
+# ============================================================
+# STANDARD DEVIATION AND VARIANCE
+# ============================================================
+
+# Calculate standard deviation by logic
+mean = sum(sales) / len(sales)
+
+squared_differences = [(value - mean) ** 2 for value in sales]
+
+variance_logic = sum(squared_differences) / (len(sales) - 1)
+
+std_logic = variance_logic ** 0.5
+
+print("\nStandard Deviation by logic:", std_logic)
+print("Variance by logic:", variance_logic)
+
+
+# Verify using Pandas
+std_pandas = sales.std()
+variance_pandas = sales.var()
+
+print("Standard Deviation using Pandas:", std_pandas)
+print("Variance using Pandas:", variance_pandas)
+
+# Percentiles
+
+print("\n========== PERCENTILES ==========")
+
+print("25th Percentile:", sales.quantile(0.25))
+print("50th Percentile:", sales.quantile(0.50))
+print("75th Percentile:", sales.quantile(0.75))
+print("90th Percentile:", sales.quantile(0.90))
+print("95th Percentile:", sales.quantile(0.95))
+
+
+
+# Quartiles
+
+print("\n========== QUARTILES ==========")
+
+Q1 = sales.quantile(0.25)
+Q2 = sales.quantile(0.50)
+Q3 = sales.quantile(0.75)
+
+print("Q1:", Q1)
+print("Q2 (Median):", Q2)
+print("Q3:", Q3)
+
+IQR = Q3 - Q1
+
+print("IQR:", IQR)
+
+# Skewness
+
+print("\n========== SKEWNESS ==========")
+
+skewness = sales.skew()
+
+print("Skewness:", skewness)
+
+if skewness > 0:
+    print("Distribution is positively skewed")
+elif skewness < 0:
+    print("Distribution is negatively skewed")
+else:
+    print("Distribution is approximately symmetric")
+
+# ============================================================
+# MINIMUM, MAXIMUM AND RANGE
+# ============================================================
+
+print("\n========== MIN, MAX AND RANGE ==========")
+
+minimum_sales = sales.min()
+maximum_sales = sales.max()
+range_sales = maximum_sales - minimum_sales
+
+print("Minimum Sales:", minimum_sales)
+print("Maximum Sales:", maximum_sales)
+print("Range of Sales:", range_sales)
+
+# ============================================================
+# CORRELATION ANALYSIS
+# ============================================================
+
+print("\n========== CORRELATION ANALYSIS ==========")
+
+correlation = df["Sales"].corr(df["Quantity"])
+
+print("Correlation between Sales and Quantity:", correlation)
+
+# ============================================================
+# CORRELATION VS CAUSATION
+# ============================================================
+
+print("\n========== CORRELATION VS CAUSATION ==========")
+
+print("Sales and Quantity have a strong positive correlation.")
+print("However, correlation does not necessarily mean causation.")
+print("Higher quantity is associated with higher sales,")
+print("but other factors may also affect sales.")
+
+
+# ============================================================
+# PART B - INTERPRETATION
+# ============================================================
+
+# B1 - Descriptive Statistics
+
+print("\n========== PART B1 - DESCRIPTIVE STATISTICS ==========")
+
+columns = ["Sales", "Profit", "Quantity", "Discount"]
+
+print(df[columns].describe())
+
+# ============================================================
+# PART B - INTERPRETATION
+# ============================================================
+# B2 - Correlation Matrix
+
+print("\n========== PART B2 - CORRELATION MATRIX ==========")
+
+correlation_matrix = df[columns].corr()
+
+print(correlation_matrix)
+
+# ============================================================
+# PART B3 - CORRELATION INTERPRETATION
+# ============================================================
+
+# Sales and Profit correlation = 0.606
+# This is a moderate positive correlation.
+# In business terms, higher sales are generally associated
+# with higher profit. However, this does not mean that
+# increasing sales will always cause profit to increase,
+# because discounts, costs, product mix and other factors
+# can also affect profit.
+
+
+# ============================================================
+# PART B4 - HIGHEST RELATIVE VARIABILITY
+# ============================================================
+
+print("\n========== PART B4 - RELATIVE VARIABILITY ==========")
+
+for column in columns:
+    mean_value = df[column].mean()
+    std_value = df[column].std()
+
+    if mean_value != 0:
+        cv = std_value / abs(mean_value)
+    else:
+        cv = 0
+
+    print(column, "Coefficient of Variation:", cv)
+
+# Find the column with the highest relative variability
+cv_values = {}
+
+for column in columns:
+    mean_value = df[column].mean()
+    std_value = df[column].std()
+
+    if mean_value != 0:
+        cv_values[column] = std_value / abs(mean_value)
+
+highest_variability = max(cv_values, key=cv_values.get)
+
+print("Highest relative variability:", highest_variability)
+
+# ============================================================
+# PART B3 - CORRELATION INTERPRETATION
+# ============================================================
+
+# Sales and Profit correlation = 0.606
+# This is a moderate positive correlation.
+# In business terms, higher sales are generally associated
+# with higher profit. However, this does not mean that
+# increasing sales will always cause profit to increase,
+# because discounts, costs, product mix and other factors
+# can also affect profit.
+
+
+# ============================================================
+# PART B4 - HIGHEST RELATIVE VARIABILITY
+# ============================================================
+
+print("\n========== PART B4 - RELATIVE VARIABILITY ==========")
+
+for column in columns:
+    mean_value = df[column].mean()
+    std_value = df[column].std()
+
+    if mean_value != 0:
+        cv = std_value / abs(mean_value)
+    else:
+        cv = 0
+
+    print(column, "Coefficient of Variation:", cv)
+
+# Find the column with the highest relative variability
+cv_values = {}
+
+for column in columns:
+    mean_value = df[column].mean()
+    std_value = df[column].std()
+
+    if mean_value != 0:
+        cv_values[column] = std_value / abs(mean_value)
+
+highest_variability = max(cv_values, key=cv_values.get)
+
+print("Highest relative variability:", highest_variability)
+
+# ============================================================
+# PART B5 - MEAN PROFIT BY REGION
+# ============================================================
+
+print("\n========== PART B5 - MEAN PROFIT BY REGION ==========")
+
+# Standardize region names
+df["Region"] = df["Region"].str.strip().str.title()
+
+# Calculate mean profit by region
+mean_profit_region = df.groupby("Region")["Profit"].mean()
+
+print(mean_profit_region)
+
+# Interpretation:
+# East has the highest average profit, while Central has the lowest.
+# South and North are in the middle, with West also relatively low.
+# These differences may indicate differences in regional profitability.
+# However, the differences could also be caused by product mix,
+# number of orders, discounts, customers, or random variation.
+# More data and statistical testing would be needed to determine
+# whether the regional differences are meaningful or just noise.
+
+
+
+# ============================================================
+# PART C - CORRELATION VS CAUSATION
+# ============================================================
+
+print("\n========== PART C - CORRELATION VS CAUSATION ==========")
+
+# Sales and Profit have a positive correlation of approximately 0.606.
+# This means that higher sales are generally associated with higher profit.
+# However, correlation does not prove that increasing sales directly causes
+# higher profit, because discounts, product type, costs, and order quantity
+# may also affect profit.
+# To establish causation, we would need more detailed data such as costs,
+# discount levels, product categories, and data collected over time.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
